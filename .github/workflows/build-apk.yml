@@ -3,7 +3,8 @@ name: Build App Doctor AI
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
@@ -17,15 +18,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: |
-          unzip AppDoctorAI_Android_Project.zip -d project
+        run: unzip AppDoctorAI_Android_Project.zip -d project
 
       - name: Build APK
         run: |
