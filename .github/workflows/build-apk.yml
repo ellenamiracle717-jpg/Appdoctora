@@ -32,8 +32,8 @@ jobs:
 
       - name: Fix JVM Target
         run: |
-          find project -name "*.gradle*" -exec sed -i 's/VERSION_1_8/VERSION_17/g' {} +
-          find project -name "*.gradle*" -exec sed -i 's/JVM_1_8/JVM_17/g' {} +
+          find project -name "*.gradle*" -exec sed -i 's/VERSION_1_8/VERSION_17/g; s/JVM_1_8/JVM_17/g; s/jvmTarget = "1.8"/jvmTarget = "17"/g; s/jvmTarget = '\''1.8'\''/jvmTarget = '\''17'\''/g' {} +
+          find project -path "*/app/build.gradle*" -exec sed -i '/android {/a \    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }' {} +
 
       - name: Build APK
         run: |
